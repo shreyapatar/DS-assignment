@@ -1,15 +1,46 @@
-# Single vs Two-System Matrix Multiplication (20x20), Python sockets
 
-Files: `common.py` (helpers), `worker.py` (System 2), `main.py` (System 1 + comparison).
-Python 3.7+, no extra packages.
+# DS-assignment
+## Single vs Two-System Matrix Multiplication (20x20)
 
-## Setup
-1. Put all 3 files in the same folder on both machines. Connect both to the same Wi-Fi/LAN.
-2. On System 2, find its IP: `ipconfig` (Windows) or `ip a` / `ifconfig` (Linux/macOS), e.g. 192.168.1.15.
-3. Allow port 5000 through System 2's firewall (Windows: allow Python when prompted).
-4. On System 2: `python worker.py` (or `python worker.py 5000`)
-5. On System 1: `python main.py 192.168.1.15` (or `python main.py 192.168.1.15 5000`)
+Distributed Matrix Multiplication Assignment using Python sockets.
 
-Two workers instead: `python main.py 192.168.1.15:5000 192.168.1.16:5000`
+### Project Files
+- `common.py` – Helper functions.
+- `worker.py` – System 2 (Worker).
+- `main.py` – System 1 (Main program and comparison).
 
-Test on one PC: run `python worker.py` in one terminal and `python main.py 127.0.0.1` in another.
+### Requirements
+- Python 3.7 or later.
+- No additional packages required.
+
+### Setup and Execution
+
+1. Keep all three Python files in the same folder on both systems.
+2. Connect both systems to the same Wi-Fi or LAN.
+3. On System 2, find its IP address.
+4. Allow port 5000 through the firewall if required.
+5. Run the worker on System 2:
+
+```bash
+python worker.py
+```
+
+6. Run the main program on System 1:
+
+```bash
+python main.py <SYSTEM_2_IP>
+```
+
+### Testing on One Computer
+
+Open two terminals.
+
+Terminal 1:
+```bash
+python worker.py
+```
+
+Terminal 2:
+```bash
+python main.py 127.0.0.1
+```
